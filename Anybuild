@@ -1,0 +1,10 @@
+load("//anybuild/tools:staticfile.bzl", "staticfile_build", "staticfile_config", "staticfile_serve")
+
+config = staticfile_config(
+    schema = 1,
+    static_dir = ".",
+)
+
+build = staticfile_build(config)
+
+staticfile_serve(config, build, name = "wsm")
